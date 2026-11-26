@@ -116,5 +116,25 @@ namespace Strive
             spUjFelhasznalo.Visibility = Visibility.Collapsed;
             spAdatok.Visibility = Visibility.Visible;
         }
+
+        private void tbxKereses_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            string kereses = tbxKereses.Text.Trim().ToLower();
+
+            if (string.IsNullOrEmpty(kereses))
+            {
+
+                lbxFelhasznalok.ItemsSource = felhasznalok;
+                return;
+            }
+
+            var szurtLista = felhasznalok
+                .Where(f => f.Id.ToString().Contains(kereses) ||
+                            f.Name.ToLower().Contains(kereses) ||
+                            f.Email.ToLower().Contains(kereses))
+                .ToList();
+
+            lbxFelhasznalok.ItemsSource = szurtLista;
+        }
     }
 }

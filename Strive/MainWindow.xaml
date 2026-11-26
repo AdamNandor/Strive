@@ -65,7 +65,8 @@
                      VerticalContentAlignment="Center"
                      Width="300"
                      Height="20"
-                     Margin="5,0,0,0"/>
+                     Margin="5,0,0,0"
+                     TextChanged="tbxKereses_TextChanged"/>
 
         </StackPanel>
         <StackPanel Grid.Column="1"
