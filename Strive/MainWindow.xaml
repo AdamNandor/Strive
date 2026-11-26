@@ -6,7 +6,9 @@
         xmlns:local="clr-namespace:Strive"
         xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
         mc:Ignorable="d"
-        Title="Adminisztrációs menü" Height="450" Width="800"
+        Title="Adminisztrációs menü"
+        Width="800"
+        Height="492"
         TextElement.Foreground="{DynamicResource MaterialDesignBody}"
         Background="#101311"
         FontFamily="{materialDesign:MaterialDesignFont}">
@@ -90,7 +92,7 @@
                        FontSize="15"/>
                 <ListBox Name="lbxFelhasznalok"
                          Margin="5,5,5,5"
-                         Height="280"
+                         Height="300"
                          SelectionChanged="lbxFelhasznalok_SelectionChanged"
                          />
             </StackPanel>
@@ -121,7 +123,6 @@
                                  VerticalAlignment="Center"
                                  Height="25"
                                  Margin="40,0,40,20"/>
-
                     <Label Content="Role:"
                                Margin="20,5,10,0"/>
                     <ComboBox Name="cbxRole"
@@ -154,7 +155,12 @@
                                 Background="Red"
                                 Foreground="White"
                                 Click="btnTorles_Click"/>
+                        
                     </StackPanel>
+                    <Label Name="lblEmailHibaUzenet"
+                           Margin="5,10"
+                           Foreground="Red"
+                           HorizontalAlignment="Center"/>   
                 </StackPanel>
                 <!--2. Új felhasználók létrehozására való panel-->
                 <StackPanel Name="spUjFelhasznalo" Visibility="Collapsed">
@@ -183,7 +189,7 @@
                              VerticalAlignment="Center"
                              Height="25"
                              Margin="40,0,40,5"/>
-
+                   
                     <Label Content="Role:"
                            Margin="20,0,10,0"/>
                     <ComboBox Name="cbxUjRole"
@@ -217,6 +223,10 @@
                                 Foreground="White"
                                 Click="btnMegsem_Click"/>
                     </StackPanel>
+                    <Label Name="lblUjEmailHibaUzenet"
+                           Margin="5,7"
+                           Foreground="Red"
+                           HorizontalAlignment="Center"/>
                 </StackPanel>
            </Grid>
 

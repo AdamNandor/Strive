@@ -69,9 +69,16 @@ namespace Strive
 
         private void btnMentes_Click(object sender, RoutedEventArgs e)
         {
-            felhasznaloService.UpdateUser(Id, tbxNev.Text, tbxEmail.Text, cbxRole.Text);
-            MessageBox.Show($"Sikeres mentés! Változás: {Id}. név: {tbxNev.Text}, email: {tbxEmail.Text}, szerep: {cbxRole.Text}");
-            LoadUsers();
+            if (tbxEmail.Text.Contains('@') && tbxEmail.Text.Contains(".com"))
+            {
+                felhasznaloService.UpdateUser(Id, tbxNev.Text, tbxEmail.Text, cbxRole.Text);
+                MessageBox.Show($"Sikeres mentés! Változás: {Id}. név: {tbxNev.Text}, email: {tbxEmail.Text}, szerep: {cbxRole.Text}");
+                LoadUsers();
+            }
+            else
+            {
+                lblEmailHibaUzenet.Content = "Nem megfelelő email!";
+            }
         }
 
         private void btnTorles_Click(object sender, RoutedEventArgs e)
@@ -95,19 +102,25 @@ namespace Strive
 
         private void btnLetrehozas_Click(object sender, RoutedEventArgs e)
         {
-            MessageBoxResult result = MessageBox.Show($"Biztosan létrehoz egy új felhasználót?", "Létrehozás", MessageBoxButton.YesNo);
-            if (result == MessageBoxResult.Yes)
+            if (tbxUjEmail.Text.Contains('@') && tbxUjEmail.Text.Contains(".com"))
             {
-                string passwordHash = BCrypt.Net.BCrypt.HashPassword(pwbUjJelszo.Password, 10);
-                bool sikeres = felhasznaloService.CreateUser(tbxUjNev.Text, tbxUjEmail.Text, passwordHash, cbxRole.Text);
-
-                if (sikeres) 
+                if (MessageBox.Show($"Biztosan létrehoz egy új felhasználót?", "Létrehozás", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
                 {
-                    MessageBox.Show("Új felhasználó sikeresen létrehozva!");
-                    spUjFelhasznalo.Visibility = Visibility.Collapsed;
-                    spAdatok.Visibility = Visibility.Visible;
-                    LoadUsers();
+                    string passwordHash = BCrypt.Net.BCrypt.HashPassword(pwbUjJelszo.Password, 10);
+                    bool sikeres = felhasznaloService.CreateUser(tbxUjNev.Text, tbxUjEmail.Text, passwordHash, cbxRole.Text);
+
+                    if (sikeres)
+                    {
+                        MessageBox.Show("Új felhasználó sikeresen létrehozva!");
+                        spUjFelhasznalo.Visibility = Visibility.Collapsed;
+                        spAdatok.Visibility = Visibility.Visible;
+                        LoadUsers();
+                    }
                 }
+            }
+            else
+            {
+                lblUjEmailHibaUzenet.Content = "Nem megfelelő email!";
             }
         }
 
